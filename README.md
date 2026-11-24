@@ -51,3 +51,16 @@ The hosted Worker can process independent user requests; browser-local state is 
 - `globalThis.MSJ_API_BASE` contains the public API origin, not a credential. The API explicitly permits the GitHub Pages origin through CORS.
 - After frontend changes, rebuild Pages output and push `main`. GitHub then publishes the new files. Worker/backend changes additionally require a Sites deployment; a GitHub push alone does not deploy the API.
 - The API serves public financial data only. It does not store or expose visitors' watchlists or notes.
+
+## Guided DCF and investment models
+
+DCF includes three labeled, illustrative starting profiles (Mature, Steady growth, High growth). Profiles set initial/year-5 growth, WACC, terminal growth, US-federal-only 21% tax, and incremental working capital assumptions. Current financial and operating inputs are retained, missing values are not invented, and bear/base/bull scenarios stress a saved anchor without cumulative changes. The margin-of-safety entry threshold is an editable discount to DCF value. These examples are not sector forecasts or investment recommendations.
+
+The Models panel keeps one tool visible at a time:
+
+- Relative valuation: P/E, EV/EBITDA, EV/revenue, and price/FCF, including an optional median of selected peers. Enterprise multiples bridge through cash and debt.
+- Expected returns: EPS growth, exit P/E, annual cash dividends, holding period, annual IRR, and reverse-solved EPS growth needed to meet a return hurdle.
+- CAPM/WACC: explicit financing assumptions; the calculated WACC can be applied to the DCF. Example rates are not presented as current observations.
+- Dividend-growth valuation: current annual DPS, growth and cost of equity; DPS requires manual verification, and cost of equity must exceed growth.
+
+Inputs are saved separately per company in browser storage. Company data seeds eligible inputs; example assumptions and manually verified inputs remain clearly identified. Positive-denominator checks prevent invalid multiples, and unsuitable loss-making/dividend-free cases show a data requirement rather than an invented result. A separate model CSV export includes inputs, outputs and financial period.
