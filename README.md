@@ -64,3 +64,11 @@ The Models panel keeps one tool visible at a time:
 - Dividend-growth valuation: current annual DPS, growth and cost of equity; DPS requires manual verification, and cost of equity must exceed growth.
 
 Inputs are saved separately per company in browser storage. Company data seeds eligible inputs; example assumptions and manually verified inputs remain clearly identified. Positive-denominator checks prevent invalid multiples, and unsuitable loss-making/dividend-free cases show a data requirement rather than an invented result. A separate model CSV export includes inputs, outputs and financial period.
+
+## Readability, accessibility and freshness
+
+The interface uses one consistent responsive stylesheet with rem-based body/control sizing, keyboard focus indicators, touch targets, reduced-motion support, labeled forms, and keyboard-scrollable data tables. Company switching clears or disables the previous company's results until the new data arrives; browser-stored notes remain company-specific. All model depth remains under Details and model tabs.
+
+Date-only financial periods are formatted in UTC to avoid off-by-one-day time-zone shifts. Quote status uses provider trading-session boundaries to distinguish market closure from delayed data. Manual Refresh requests fresh company/research responses without resetting saved model assumptions. Financial request URLs use a daily bucket so normal cache TTLs work instead of being defeated by a changing epoch second. Partial failures retain last-known sections with original timestamps and explicit stale markers. New observations take precedence over older diagnostics per feed.
+
+Pages builds fingerprint the HTML/styles/module graph, so new releases do not silently reuse a browser's older model JavaScript or stylesheet. The hosted Worker serves the same source with revalidation headers.
