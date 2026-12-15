@@ -1,9 +1,9 @@
-import {valueDCF,peerMetrics,excelDCF} from './model.js?v=9258d781ea54';
-import {DCF_PRESETS,dcfPreset} from './investment-models.js?v=9258d781ea54';
-import {initModels} from './models-ui.js?v=9258d781ea54';
-import {dateLabel,timestampLabel,quoteStatus,mergeCompanyData,latestFeedRows} from './data-state.js?v=9258d781ea54';
-import {diagnose} from './diagnostics.js?v=9258d781ea54';
-import {feedDefinitions,classifyFeed,observedFeeds,summarizeFeeds} from './feed-status.js?v=9258d781ea54';
+import {valueDCF,peerMetrics,excelDCF} from './model.js?v=4215f795139f';
+import {DCF_PRESETS,dcfPreset} from './investment-models.js?v=4215f795139f';
+import {initModels} from './models-ui.js?v=4215f795139f';
+import {dateLabel,timestampLabel,quoteStatus,mergeCompanyData,latestFeedRows} from './data-state.js?v=4215f795139f';
+import {diagnose} from './diagnostics.js?v=4215f795139f';
+import {feedDefinitions,classifyFeed,observedFeeds,summarizeFeeds} from './feed-status.js?v=4215f795139f';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],escape=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const finite=x=>typeof x==='number'&&Number.isFinite(x),fmt=(n,d=1)=>finite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—',usd=(n,d=2)=>finite(n)?'$'+fmt(n,d):'—',pct=n=>finite(n)?fmt(n,1)+'%':'—',compact=n=>!finite(n)?'—':Math.abs(n)>=1e12?'$'+fmt(n/1e12,2)+'T':Math.abs(n)>=1e9?'$'+fmt(n/1e9,2)+'B':'$'+fmt(n/1e6,1)+'M';
 const date=dateLabel,stamp=timestampLabel;
